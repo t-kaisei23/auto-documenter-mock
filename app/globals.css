@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f1e7;
+  --surface: #fffaf2;
+  --surface-strong: #ffffff;
+  --ink: #1e1a17;
+  --muted: #5f564c;
+  --line: #e3d8c8;
+  --accent: #e07a3f;
+  --accent-2: #2f6f66;
+  --accent-3: #b7c45b;
+  --highlight: #f4d6b4;
+  --shadow: rgba(30, 26, 23, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  letter-spacing: -0.01em;
+}
+
+.font-body {
+  font-family: var(--font-body), "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms ease both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.float-slow {
+  animation: float 10s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: float 14s ease-in-out infinite;
+}
+
+.tone-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2f6f66 0%, #e07a3f 100%);
+  outline: none;
+}
+
+.tone-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--surface-strong);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.tone-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--surface-strong);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.tone-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2f6f66 0%, #e07a3f 100%);
 }
